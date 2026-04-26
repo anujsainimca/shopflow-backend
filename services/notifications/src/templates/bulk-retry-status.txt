@@ -1,0 +1,23 @@
+Subject: Bulk Order Retry Status — Order {{ order_id }}
+
+Dear {{ client_name }},
+
+We have completed the automatic retry for your bulk order {{ order_id }}.
+
+Summary:
+  ✓ Successfully retried: {{ success_count }} line items
+  ✗ Permanently failed:   {{ failed_count }} line items
+
+{% if failed_count > 0 %}
+The following line items could not be retried after {{ max_retries }} attempts:
+{% for item in failed_items %}
+  - Product: {{ item.product_id }} | Qty: {{ item.quantity }} | Reason: {{ item.reason }}
+{% endfor %}
+
+Our support team will contact you within 2 business hours regarding the failed items.
+{% endif %}
+
+View full order details: https://app.shopflow.io/orders/{{ order_id }}
+
+—
+The ShopFlow Team

@@ -1,0 +1,12 @@
+{
+  "name": "@shopflow/gateway-service",
+  "version": "1.0.0",
+  "description": "ShopFlow API Gateway — routing, auth, rate limiting",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js", "test": "jest" },
+  "dependencies": {
+    "express": "^5.0.0",
+    "express-rate-limit": "^7.0.0",
+    "http-proxy-middleware": "^3.0.0"
+  }
+}

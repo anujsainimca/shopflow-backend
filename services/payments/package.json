@@ -1,0 +1,8 @@
+{
+  "name": "@shopflow/payments-service",
+  "version": "1.0.0",
+  "description": "ShopFlow Payments Service — Stripe integration, invoicing, refunds",
+  "main": "src/index.js",
+  "scripts": { "start": "node src/index.js", "test": "jest" },
+  "dependencies": { "express": "^5.0.0", "stripe": "^14.0.0", "uuid": "^9.0.0" }
+}

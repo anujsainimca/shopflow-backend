@@ -1,0 +1,45 @@
+version: '3.9'
+
+# ShopFlow local development environment
+# Usage: docker-compose up
+
+services:
+  # Node.js services
+  gateway:
+    build: ../../services/gateway
+    ports: ["3000:3000"]
+    environment: { JWT_SECRET: dev-secret }
+
+  orders:
+    build: ../../services/orders
+    ports: ["3001:3001"]
+    environment: { ORDERS_PORT: "3001", JWT_SECRET: dev-secret }
+
+  payments:
+    build: ../../services/payments
+    ports: ["3002:3002"]
+    environment:
+      STRIPE_SECRET_KEY: sk_test_shopflow_lab
+      JWT_SECRET: dev-secret
+
+  # Python services
+  inventory:
+    build: ../../services/inventory
+    ports: ["4002:4002"]
+
+  notifications:
+    build: ../../services/notifications
+    ports: ["4001:4001"]
+
+  analytics:
+    build: ../../services/analytics
+    ports: ["4003:4003"]
+
+  # Databases (one per service — service-owned data)
+  orders-db:
+    image: postgres:15
+    environment: { POSTGRES_DB: orders, POSTGRES_USER: shopflow, POSTGRES_PASSWORD: dev }
+
+  payments-db:
+    image: postgres:15
+    environment: { POSTGRES_DB: payments, POSTGRES_USER: shopflow, POSTGRES_PASSWORD: dev }
